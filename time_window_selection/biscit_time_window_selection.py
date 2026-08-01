@@ -31,6 +31,7 @@ DAYS = [
 
 # time windows parameters
 ANTENNA        = 'TG1A_clean_1000w'
+# update this path for your own machine/environment before running
 #BASE_PATH      = '/Users/anastasia/Desktop/BISCIT_local/BISCIT-Thesis/code/'  ## path to /code/ directory
 BASE_PATH      = '/home/anastasia/'
 #KMAX_PATH      = 'B3am_matlab/B3AM/outputs/kmax_csv/'  ## path to where all the kmax csv files are kept 

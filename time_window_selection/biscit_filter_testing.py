@@ -20,6 +20,7 @@ STATION_B = '1A16'
 
 FREQUENCIES = [f'{f:.3f}' for f in np.arange(0.10, 0.8, 0.02)]
 SAMPLE_RATE = 25.0
+# update this path for your own machine/environment before running
 BASE_PATH = '/home/anastasia/'
 OUTPUTS_PATH = BASE_PATH + 'interferometry_exploration/outputs/'
 TRACES_PATH    = OUTPUTS_PATH + 'processed_traces/'

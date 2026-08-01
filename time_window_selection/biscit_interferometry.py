@@ -48,8 +48,9 @@ RUN_NAME = 'tg1a_1080_test'
 
 N_WINDOWS = 2160
 
+# update these paths for your own machine/environment before running
 OUTPUTS_FILEPATH = '/home/anastasia/interferometry_exploration/outputs/'
-COORDS_FILEPATH = '/home/anastasia/interferometry_exploration/outputs/coordinates/' ## this should point to a csv file with station name, lat , long 
+COORDS_FILEPATH = '/home/anastasia/interferometry_exploration/outputs/coordinates/' ## this should point to a csv file with station name, lat , long
 
 NORMALIZE_GREENS_PLOT = False
 

@@ -33,6 +33,7 @@ DATES = ['03.09','03.10','03.11','03.12','03.13']
  
 PLOTTING = True
 PLOTTING_NICKNAME = 'test'
+# update these paths for your own machine/environment before running
 OUTPUTS_FILEPATH = '/home/anastasia/interferometry_exploration/outputs/'
 LOAD_TRACE_FILEPATH = '/mnt/GeoHeat/DATA_TG_mseed/'
 
