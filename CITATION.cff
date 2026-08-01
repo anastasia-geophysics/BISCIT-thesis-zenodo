@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "BISCIT Thesis Code Archive"
+authors:
+  - family-names: Afanassieva
+    given-names: Anastasia
+    affiliation: "ETH Zurich; TU Delft"
+license: MIT

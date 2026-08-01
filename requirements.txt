@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+matplotlib
+obspy
+tqdm
+cmcrameri
+bayesbay
+disba

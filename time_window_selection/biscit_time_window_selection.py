@@ -18,6 +18,78 @@ from datetime import datetime, date, timedelta
 from tqdm import tqdm
 import cmcrameri.cm as cmc
 
+
+# ── CONFIG ────────────────────────────────────────────────────────────────────
+start           = date(2025, 3, 8)
+end             = date(2025, 3, 14)
+EXCLUDE = {}
+DAYS = [
+            (start + timedelta(days=i)).strftime('%m.%d')
+            for i in range((end - start).days + 1)
+            if (start + timedelta(days=i)).strftime('%m.%d') not in EXCLUDE
+        ]
+
+# time windows parameters
+ANTENNA        = 'TG1A_clean_1000w'
+#BASE_PATH      = '/Users/anastasia/Desktop/BISCIT_local/BISCIT-Thesis/code/'  ## path to /code/ directory
+BASE_PATH      = '/home/anastasia/'
+#KMAX_PATH      = 'B3am_matlab/B3AM/outputs/kmax_csv/'  ## path to where all the kmax csv files are kept 
+KMAX_PATH     = BASE_PATH + 'interferometry_exploration/kmax_csv/'
+
+FREQUENCIES = [f'{f:.3f}' for f in np.arange(0.100, 1.020, 0.02)]
+WAVE_TYPE     = 'retro'
+BUCKET_SIZE   = 2160   # number of time windows in the matlab (usually 1053), limited by fmin.
+N_WINDOWS     = 2160
+BIN_EDGES     = np.linspace(0, 360, 9)
+NUM_MAXIMA    = 9
+
+STATION_PAIRS = [('1A12','1A18')]
+
+ANGLE_TOLERANCE = 15
+
+_pair_tag = f'{STATION_PAIRS[0][0]}_{STATION_PAIRS[0][1]}'
+RUN_NAME = f'tg1a_2160_angle_tolerance_variation/{_pair_tag}/tolerance_{ANGLE_TOLERANCE}'
+
+COMPUTE_UNMASKED = False  # set True to also compute/save the unmasked Green's functions
+
+REJECTION_TOLERANCE = 1.0
+AMP_THRESHOLD   = 1.01  # set >1.0 to disable amplitude filter (let all windows through)
+
+LOVE_PERP_AMP_RATIO = 1.01  # set >1.0 to disable Love-wave perpendicular rejection entirely
+LOVE_PERP_TOLERANCE = 35.0  # half-width of perpendicular rejection window (degrees)
+
+
+# 'union'        → keep a sample if ANY covering window is accepted (generous)
+# 'intersection' → keep a sample only if ALL covering windows are accepted (strict)
+MASK_OVERLAP_MODE = 'intersection'
+
+## green's funnction parameters
+OUTPUTS_PATH = BASE_PATH + 'interferometry_exploration/outputs/'
+TRACES_PATH    = OUTPUTS_PATH + 'processed_traces/'
+COORDS_FILEPATH =  OUTPUTS_PATH + 'coordinates/all_nodes_lat_long_coords.csv'
+
+# target angle (direction of arrival) taken from the station-pair geometry,
+# with the perpendicular direction added as the rejection angle
+_pair_angle = measure_station_distance(*STATION_PAIRS[0], COORDS_FILEPATH)[1]
+TARGET_ANGLES = [_pair_angle]  # 0 for horizontal 90 for vertical
+
+UNMASKED_GREENS_PATH = OUTPUTS_PATH + f'plotting_greens/{RUN_NAME}/unmasked/'
+MASKED_GREENS_PATH   = OUTPUTS_PATH + f'plotting_greens/{RUN_NAME}/masked_'
+
+PLOT_NAME   = RUN_NAME
+PLOT_FOLDER = f'plotting_greens/{RUN_NAME}/'
+
+# filtering green's functions
+HIGHCUT = 1.02 #Hz
+LOWCUT = 0.08 #Hz
+
+HALF_BW = 0.02 #Hz
+
+SAMPLE_RATE = 25 #Hz
+GREENS_LOWCUT  = 0.1 #Hz
+GREENS_HIGHCUT = 1.0 #Hz
+
+
 # =============================================================================
 # Functions
 # =============================================================================
@@ -893,76 +965,6 @@ def write_mask_log(all_masks, dates, log_path):
             f.write("-" * 45 + "\n")
             overall_pct = 100 * good / total if total > 0 else 0.0
             f.write(f"{'TOTAL':<15} {good:>8} {total:>8} {overall_pct:>11.1f}%\n")
-
-# ── CONFIG ────────────────────────────────────────────────────────────────────
-start           = date(2025, 3, 8)
-end             = date(2025, 3, 14)
-EXCLUDE = {}
-DAYS = [
-            (start + timedelta(days=i)).strftime('%m.%d')
-            for i in range((end - start).days + 1)
-            if (start + timedelta(days=i)).strftime('%m.%d') not in EXCLUDE
-        ]
-
-# time windows parameters
-ANTENNA        = 'TG1A_clean_1000w'
-#BASE_PATH      = '/Users/anastasia/Desktop/BISCIT_local/BISCIT-Thesis/code/'  ## path to /code/ directory
-BASE_PATH      = '/home/anastasia/'
-#KMAX_PATH      = 'B3am_matlab/B3AM/outputs/kmax_csv/'  ## path to where all the kmax csv files are kept 
-KMAX_PATH     = BASE_PATH + 'interferometry_exploration/kmax_csv/'
-
-FREQUENCIES = [f'{f:.3f}' for f in np.arange(0.100, 1.020, 0.02)]
-WAVE_TYPE     = 'retro'
-BUCKET_SIZE   = 2160   # number of time windows in the matlab (usually 1053), limited by fmin.
-N_WINDOWS     = 2160
-BIN_EDGES     = np.linspace(0, 360, 9)
-NUM_MAXIMA    = 9
-
-STATION_PAIRS = [('1A12','1A18')]
-
-ANGLE_TOLERANCE = 15
-
-_pair_tag = f'{STATION_PAIRS[0][0]}_{STATION_PAIRS[0][1]}'
-RUN_NAME = f'tg1a_2160_angle_tolerance_variation/{_pair_tag}/tolerance_{ANGLE_TOLERANCE}'
-
-COMPUTE_UNMASKED = False  # set True to also compute/save the unmasked Green's functions
-
-REJECTION_TOLERANCE = 1.0
-AMP_THRESHOLD   = 1.01  # set >1.0 to disable amplitude filter (let all windows through)
-
-LOVE_PERP_AMP_RATIO = 1.01  # set >1.0 to disable Love-wave perpendicular rejection entirely
-LOVE_PERP_TOLERANCE = 35.0  # half-width of perpendicular rejection window (degrees)
-
-
-# 'union'        → keep a sample if ANY covering window is accepted (generous)
-# 'intersection' → keep a sample only if ALL covering windows are accepted (strict)
-MASK_OVERLAP_MODE = 'intersection'
-
-## green's funnction parameters
-OUTPUTS_PATH = BASE_PATH + 'interferometry_exploration/outputs/'
-TRACES_PATH    = OUTPUTS_PATH + 'processed_traces/'
-COORDS_FILEPATH =  OUTPUTS_PATH + 'coordinates/all_nodes_lat_long_coords.csv'
-
-# target angle (direction of arrival) taken from the station-pair geometry,
-# with the perpendicular direction added as the rejection angle
-_pair_angle = measure_station_distance(*STATION_PAIRS[0], COORDS_FILEPATH)[1]
-TARGET_ANGLES = [_pair_angle]  # 0 for horizontal 90 for vertical
-
-UNMASKED_GREENS_PATH = OUTPUTS_PATH + f'plotting_greens/{RUN_NAME}/unmasked/'
-MASKED_GREENS_PATH   = OUTPUTS_PATH + f'plotting_greens/{RUN_NAME}/masked_'
-
-PLOT_NAME   = RUN_NAME
-PLOT_FOLDER = f'plotting_greens/{RUN_NAME}/'
-
-# filtering green's functions
-HIGHCUT = 1.02 #Hz
-LOWCUT = 0.08 #Hz
-
-HALF_BW = 0.02 #Hz
-
-SAMPLE_RATE = 25 #Hz
-GREENS_LOWCUT  = 0.1 #Hz
-GREENS_HIGHCUT = 1.0 #Hz
 
 # ────────────────────────────────────────────────────────────────────────────
 # main functions
