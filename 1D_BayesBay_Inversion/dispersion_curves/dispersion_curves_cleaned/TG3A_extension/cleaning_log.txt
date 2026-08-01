@@ -1,0 +1,24 @@
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG3A_extension/disp_retro.txt
+Date:    2026-05-12 13:57:37
+Params:
+  frequencies_to_remove: [0.11]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.04, 'direction': 'highpass'}, {'freq_cutoff': 0.24, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG3A_extension/disp_pro.txt
+Date:    2026-05-12 14:06:52
+Params:
+  frequencies_to_remove: [0.17, 0.19, 0.21]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.15, 'direction': 'highpass'}, {'freq_cutoff': 0.25, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG3A_extension/disp_love.txt
+Date:    2026-05-12 14:07:43
+Params:
+  frequencies_to_remove: None
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.14, 'direction': 'highpass'}, {'freq_cutoff': 0.2, 'direction': 'lowpass'}]

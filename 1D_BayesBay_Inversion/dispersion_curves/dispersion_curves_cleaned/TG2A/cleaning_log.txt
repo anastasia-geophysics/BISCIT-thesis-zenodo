@@ -1,0 +1,23 @@
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG2A/disp_retro.txt
+Date:    2026-05-07 14:40:08
+Params:
+  frequencies_to_remove: [1.4, 1.8, 1.9]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.2, 'direction': 'highpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG2A/disp_pro.txt
+Date:    2026-05-07 14:58:08
+Params:
+  frequencies_to_remove: [0.88, 1.3]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.2, 'direction': 'highpass'}, {'freq_cutoff': 1.35, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG2A/disp_love.txt
+Date:    2026-05-07 15:05:31
+Params:
+  frequencies_to_remove: [1.44, 1.48]
+  wavenumber_fix: {'freq_start': 0.4, 'delta_multipliers': [3, 2, 4, 4, 3, 2, 3, 4, 3, 3, 3, 4, 5]}
+  truncate: [{'freq_cutoff': 0.1, 'direction': 'highpass'}, {'freq_cutoff': 1.6, 'direction': 'lowpass'}]

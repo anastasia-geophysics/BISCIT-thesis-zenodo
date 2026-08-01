@@ -1,0 +1,40 @@
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG1A/disp_retro.txt
+Date:    2026-05-07 14:42:52
+Params:
+  frequencies_to_remove: [1.62]
+  wavenumber_fix: {'freq_start': 0.6, 'delta_multipliers': [4, 3, 3, 4, 5]}
+  truncate: [{'freq_cutoff': 0.2, 'direction': 'highpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG1A/disp_pro.txt
+Date:    2026-05-07 14:46:01
+Params:
+  frequencies_to_remove: [1, 1.1, 1.14, 1.48, 1.5, 1.64]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.25, 'direction': 'highpass'}, {'freq_cutoff': 1.75, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG1A/disp_love.txt
+Date:    2026-05-07 14:51:41
+Params:
+  frequencies_to_remove: [1.64]
+  wavenumber_fix: {'freq_start': 0.5, 'delta_multipliers': [5, 5, 3, 3, 3, 3, 2, 2, 2]}
+  truncate: [{'freq_cutoff': 0.15, 'direction': 'highpass'}, {'freq_cutoff': 1.84, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG1A/disp_retro.txt
+Date:    2026-05-12 14:08:30
+Params:
+  frequencies_to_remove: [1.62]
+  wavenumber_fix: {'freq_start': 0.6, 'delta_multipliers': [4, 3, 3, 4, 5]}
+  truncate: [{'freq_cutoff': 0.2, 'direction': 'highpass'}, {'freq_cutoff': 1.6, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned/TG1A/disp_retro.txt
+Date:    2026-05-12 15:14:22
+Params:
+  frequencies_to_remove: [1.62]
+  wavenumber_fix: {'freq_start': 0.6, 'delta_multipliers': [4, 3, 3, 4, 5]}
+  truncate: [{'freq_cutoff': 0.2, 'direction': 'highpass'}, {'freq_cutoff': 1.6, 'direction': 'lowpass'}]

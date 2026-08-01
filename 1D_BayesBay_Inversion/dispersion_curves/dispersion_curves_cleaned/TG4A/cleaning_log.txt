@@ -1,0 +1,48 @@
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG4A/disp_retro.txt
+Date:    2026-05-07 15:17:50
+Params:
+  frequencies_to_remove: [1.54, 1.58, 1.66, 1.74, 1.78]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.18, 'direction': 'highpass'}, {'freq_cutoff': 2.0, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG4A/disp_pro.txt
+Date:    2026-05-07 15:18:47
+Params:
+  frequencies_to_remove: [0.95]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.3, 'direction': 'highpass'}, {'freq_cutoff': 1.1, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG4A/disp_love.txt
+Date:    2026-05-08 16:30:08
+Params:
+  frequencies_to_remove: [0.95]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.3, 'direction': 'highpass'}, {'freq_cutoff': 1.1, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG4A/disp_retro.txt
+Date:    2026-05-12 10:38:16
+Params:
+  frequencies_to_remove: [1.35, 1.55, 1.7, 1.68, 1.8]
+  wavenumber_fix: None
+  truncate: [{'freq_cutoff': 0.14, 'direction': 'highpass'}, {'freq_cutoff': 1.94, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG4A/disp_pro.txt
+Date:    2026-05-12 10:48:36
+Params:
+  frequencies_to_remove: [0.9, 1, 1.4, 1.5]
+  wavenumber_fix: {'freq_start': 1.0, 'delta_multipliers': [-2, 5, 3, -3, 5, 3, 3, 3]}
+  truncate: [{'freq_cutoff': 0.3, 'direction': 'highpass'}, {'freq_cutoff': 1.5, 'direction': 'lowpass'}]
+
+==================================================
+File:    ./dispersion_curves_cleaned_final/TG4A/disp_love.txt
+Date:    2026-05-12 10:58:44
+Params:
+  frequencies_to_remove: [0.9, 1, 1.04, 1.8]
+  wavenumber_fix: {'freq_start': 1.1, 'delta_multipliers': [3, 3, 6, 4, 1]}
+  truncate: [{'freq_cutoff': 0.14, 'direction': 'highpass'}, {'freq_cutoff': 1.85, 'direction': 'lowpass'}]
